@@ -1,0 +1,45 @@
+---
+// src/pages/404.astro
+// Página para URLs que no existen. Netlify la sirve sola, con código 404, para cualquier ruta
+// sin archivo (reemplaza al fallback `/* → /index.html 200` que devolvía la home con 200).
+// Sin <Header>: sus links son anclas de la home (#servicios, ...) y acá no resolverían.
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Página no encontrada — Barraca Hefesto"
+  description="La página que buscás no existe o cambió de lugar. Volvé al inicio de Barraca Hefesto, materiales de construcción en Paso de los Toros."
+>
+  <main class="no-encontrada">
+    <div class="container no-encontrada__inner">
+      <p class="no-encontrada__codigo">404</p>
+      <h1 class="section-title">Página no encontrada</h1>
+      <p class="section-subtitle">La página que buscás no existe o cambió de lugar.</p>
+      <a href="/" class="btn btn-primary no-encontrada__btn">Volver al inicio</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .no-encontrada {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: var(--section-py) 0;
+  }
+
+  .no-encontrada__inner {
+    text-align: center;
+  }
+
+  .no-encontrada__codigo {
+    font-family: var(--font-impact);
+    font-size: clamp(4rem, 15vw, 7rem);
+    line-height: 1;
+    color: var(--color-brand);
+  }
+
+  .no-encontrada__btn {
+    margin-top: 2rem;
+  }
+</style>

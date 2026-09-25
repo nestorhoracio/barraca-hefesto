@@ -73,6 +73,18 @@ const localBusinessJsonLd = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Dark mode: aplica la preferencia guardada ANTES del primer pintado. Tiene que ser
+       is:inline y estar en el <head>: antes vivía en el <script> de Header.astro, que Astro
+       empaqueta como módulo diferido, y la página se pintaba primero en claro (destello).
+       El toggle sigue en Header.astro. -->
+  <script is:inline>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
 

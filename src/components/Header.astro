@@ -206,13 +206,9 @@ const WA_URL   = `https://wa.me/${WHATSAPP}?text=Hola%20Hefesto%2C%20quisiera%20
       hamburger?.setAttribute('aria-expanded', 'false');
     });
   });
-  // Dark mode toggle
+  // Dark mode toggle — la preferencia guardada se aplica antes, inline en el <head> de Layout.astro
 const toggle = document.getElementById('theme-toggle');
 const html   = document.documentElement;
-
-// Al cargar, aplicar preferencia guardada
-const saved = localStorage.getItem('theme');
-if (saved) html.setAttribute('data-theme', saved);
 
 toggle?.addEventListener('click', () => {
   const isDark = html.getAttribute('data-theme') === 'dark';
