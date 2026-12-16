@@ -224,6 +224,7 @@ a {
 
 .section {
   padding: var(--section-py) 0;
+  scroll-margin-top: 80px;
 }
 
 .section--gray {
