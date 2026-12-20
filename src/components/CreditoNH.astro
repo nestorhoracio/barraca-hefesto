@@ -1,0 +1,79 @@
+---
+// Crédito del pie de NH Digital Space. Plantilla común: _herramientas/boton-nh.
+// Requiere public/images/nh-digital-space.png. El texto toma el color y la alineación del pie.
+interface Props {
+	lang?: 'es' | 'pt';
+}
+
+const { lang = 'es' } = Astro.props;
+---
+
+<p class="nh-credito">
+	{lang === 'pt' ? 'Desenvolvido por' : 'Desarrollado por'}
+	<a class="nh-credito__boton" href="https://nestorhoracio.com" target="_blank" rel="noopener noreferrer">
+		<img src="/images/nh-digital-space.png" alt="" width="18" height="18" loading="lazy" />
+		NH Digital Space
+	</a>
+</p>
+
+<style>
+	.nh-credito {
+		max-width: none;
+		margin: 0.6rem 0 0;
+		font-size: 0.8rem;
+		line-height: 2;
+	}
+
+	.nh-credito .nh-credito__boton {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-left: 0.35rem;
+		padding: 0.15rem 0.7rem 0.15rem 0.2rem;
+		border: 1px solid #1f7268;
+		border-radius: 999px;
+		background: #0f0f0f;
+		color: #9cddcf;
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1.5;
+		text-decoration: none;
+		vertical-align: middle;
+		opacity: 1;
+		transition:
+			border-color 0.3s,
+			box-shadow 0.3s,
+			transform 0.3s;
+	}
+
+	.nh-credito .nh-credito__boton:hover,
+	.nh-credito .nh-credito__boton:focus-visible {
+		border-color: #f2921d;
+		box-shadow: 0 0 16px rgb(242 146 29 / 45%);
+		color: #9cddcf;
+		transform: translateY(-2px);
+	}
+
+	.nh-credito__boton img {
+		display: block;
+		width: 18px;
+		height: 18px;
+		margin: 0;
+	}
+
+	/* En móvil el botón va en su propia línea: así no lo tapan los botones flotantes. */
+	@media (max-width: 480px) {
+		.nh-credito .nh-credito__boton {
+			display: flex;
+			width: max-content;
+			margin: 0.15rem auto 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nh-credito .nh-credito__boton {
+			transition: none;
+			transform: none;
+		}
+	}
+</style>
